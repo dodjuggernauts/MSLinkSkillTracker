@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MapleStory Link Skill Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">MapleStory</p>
+          <h1 id="page-title">Link Skill Tracker</h1>
+        </div>
+        <div class="source-note">
+          Data modeled from <a href="https://maplestorywiki.net/w/Link_Skill" target="_blank" rel="noreferrer">MapleStory Wiki</a>.
+        </div>
+      </section>
+
+      <section class="entry-band" aria-labelledby="add-character-title">
+        <form id="character-form" class="character-form">
+          <div>
+            <h2 id="add-character-title">Add or Update Character</h2>
+            <p>Enter a name, choose a class, and set the current level.</p>
+          </div>
+
+          <label>
+            <span>Character name</span>
+            <input id="character-name" name="name" type="text" placeholder="Example: MainMule" autocomplete="off" required>
+          </label>
+
+          <label>
+            <span>Class</span>
+            <select id="character-class" name="class" required></select>
+          </label>
+
+          <label>
+            <span>Level</span>
+            <input id="character-level" name="level" type="number" min="1" max="300" value="1" required>
+          </label>
+
+          <button class="primary-action" type="submit">Save Character</button>
+        </form>
+      </section>
+
+      <section class="summary-grid" aria-label="Roster summary">
+        <article>
+          <span id="total-characters">0</span>
+          <p>Characters tracked</p>
+        </article>
+        <article>
+          <span id="maxed-links">0</span>
+          <p>Link skills maxed</p>
+        </article>
+        <article>
+          <span id="next-goal">Add a character</span>
+          <p>Closest next upgrade</p>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Your Characters</h2>
+              <p>Edit names, classes, and levels as you level them up.</p>
+            </div>
+            <div class="roster-actions">
+              <button id="export-roster" class="secondary-action" type="button">Export</button>
+              <label class="import-action">
+                <input id="import-roster" type="file" accept="application/json,.json">
+                <span>Import</span>
+              </label>
+              <button id="clear-roster" class="ghost-action" type="button">Clear All</button>
+            </div>
+          </div>
+          <div id="empty-state" class="empty-state">
+            Add your first character to start calculating link levels.
+          </div>
+          <div class="table-wrap">
+            <table id="roster-table">
+              <thead>
+                <tr>
+                  <th><button class="sort-button" type="button" data-sort="name">Name</button></th>
+                  <th><button class="sort-button" type="button" data-sort="className">Class</button></th>
+                  <th><button class="sort-button" type="button" data-sort="level">Level</button></th>
+                  <th><button class="sort-button" type="button" data-sort="skill">Link Skill</button></th>
+                  <th><button class="sort-button" type="button" data-sort="linkLevel">Character Link</button></th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="roster-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Link Skill Progress</h2>
+              <p>Shared skills combine unique eligible classes.</p>
+            </div>
+            <label class="compact-filter">
+              <span>Show</span>
+              <select id="progress-filter">
+                <option value="all">All skills</option>
+                <option value="owned">Owned only</option>
+                <option value="missing">Missing only</option>
+                <option value="incomplete">Incomplete</option>
+              </select>
+            </label>
+          </div>
+          <div id="link-progress" class="link-progress"></div>
+        </div>
+      </section>
+    </main>
+
+    <template id="class-options-template"></template>
+    <script src="app.js"></script>
+  </body>
+</html>
