@@ -392,6 +392,78 @@ td select {
   color: var(--blue);
 }
 
+.tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.info-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  min-height: 22px;
+  border: 1px solid #b8c8bf;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--green-dark);
+  padding: 0;
+  font-size: 0.76rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.skill-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  z-index: 20;
+  display: grid;
+  width: min(320px, calc(100vw - 48px));
+  gap: 7px;
+  padding: 12px;
+  border: 1px solid #adc2b8;
+  border-radius: 8px;
+  background: #11231c;
+  color: #f4fbf7;
+  box-shadow: 0 16px 38px rgba(17, 35, 28, 0.24);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+  text-align: left;
+  text-transform: none;
+  transform: translate(-50%, 6px);
+  transition: opacity 120ms ease, transform 120ms ease;
+  visibility: hidden;
+}
+
+.skill-tooltip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  border: 7px solid transparent;
+  border-top-color: #11231c;
+  transform: translateX(-50%);
+}
+
+.skill-tooltip strong {
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.tooltip-wrap:hover .skill-tooltip,
+.tooltip-wrap:focus-within .skill-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  visibility: visible;
+}
+
 .status-pill.maxed {
   background: var(--soft-green);
   color: var(--green-dark);
@@ -627,6 +699,23 @@ td select {
 
   .preset-status {
     justify-self: start;
+  }
+
+  .skill-tooltip {
+    left: auto;
+    right: -12px;
+    transform: translate(0, 6px);
+  }
+
+  .skill-tooltip::after {
+    left: auto;
+    right: 18px;
+    transform: none;
+  }
+
+  .tooltip-wrap:hover .skill-tooltip,
+  .tooltip-wrap:focus-within .skill-tooltip {
+    transform: translate(0, 0);
   }
 
   .roster-actions {

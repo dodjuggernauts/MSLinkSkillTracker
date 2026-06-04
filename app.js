@@ -93,6 +93,62 @@ const classes = [
   { name: "Sia Astelle", skillId: "sia-astelle" }
 ];
 
+const skillDetails = {
+  "explorer-warrior": {
+    description: "Automatic emergency healing when HP drops low.",
+    effects: ["Heals 20% Max HP each second for 3 sec. Cooldown: 410 sec.", "Heals 23% Max HP each second for 3 sec. Cooldown: 370 sec.", "Heals 26% Max HP each second for 3 sec. Cooldown: 330 sec.", "Heals 29% Max HP each second for 3 sec. Cooldown: 290 sec.", "Heals 32% Max HP each second for 3 sec. Cooldown: 250 sec.", "Heals 35% Max HP each second for 3 sec. Cooldown: 210 sec.", "Heals 38% Max HP each second for 3 sec. Cooldown: 170 sec.", "Heals 41% Max HP each second for 3 sec. Cooldown: 130 sec.", "Heals 44% Max HP each second for 3 sec. Cooldown: 90 sec."]
+  },
+  "explorer-magician": {
+    description: "Chance to mark the highest-HP enemy hit, increasing damage and IED against it.",
+    effects: ["15% mark chance; +1% damage and +1% IED per stack, up to 3 stacks.", "17% mark chance; +1% damage and +1% IED per stack, up to 3 stacks.", "19% mark chance; +2% damage and +2% IED per stack, up to 3 stacks.", "21% mark chance; +2% damage and +2% IED per stack, up to 3 stacks.", "23% mark chance; +3% damage and +3% IED per stack, up to 3 stacks.", "25% mark chance; +3% damage and +3% IED per stack, up to 3 stacks.", "27% mark chance; +4% damage and +4% IED per stack, up to 3 stacks.", "29% mark chance; +4% damage and +4% IED per stack, up to 3 stacks.", "31% mark chance; +5% damage and +5% IED per stack, up to 3 stacks."]
+  },
+  "explorer-bowman": {
+    description: "Critical Rate and Monster Collection chance.",
+    effects: ["Monster Collection chance +10%, Critical Rate +3%.", "Monster Collection chance +15%, Critical Rate +4%.", "Monster Collection chance +20%, Critical Rate +6%.", "Monster Collection chance +25%, Critical Rate +7%.", "Monster Collection chance +30%, Critical Rate +9%.", "Monster Collection chance +35%, Critical Rate +10%.", "Monster Collection chance +40%, Critical Rate +12%.", "Monster Collection chance +45%, Critical Rate +13%.", "Monster Collection chance +50%, Critical Rate +15%."]
+  },
+  "explorer-thief": {
+    description: "Damage buff after debuffing an enemy.",
+    effects: ["Damage +3% for 10 sec after debuffing. Cooldown: 20 sec.", "Damage +6% for 10 sec after debuffing. Cooldown: 20 sec.", "Damage +9% for 10 sec after debuffing. Cooldown: 20 sec.", "Damage +12% for 10 sec after debuffing. Cooldown: 20 sec.", "Damage +15% for 10 sec after debuffing. Cooldown: 20 sec.", "Damage +18% for 10 sec after debuffing. Cooldown: 20 sec.", "Damage +21% for 10 sec after debuffing. Cooldown: 20 sec.", "Damage +24% for 10 sec after debuffing. Cooldown: 20 sec.", "Damage +27% for 10 sec after debuffing. Cooldown: 20 sec."]
+  },
+  "explorer-pirate": {
+    description: "All stats, HP/MP, and flat damage reduction.",
+    effects: ["All stats +20, Max HP/MP +350, damage taken -5%.", "All stats +30, Max HP/MP +525, damage taken -7%.", "All stats +40, Max HP/MP +700, damage taken -9%.", "All stats +50, Max HP/MP +875, damage taken -11%.", "All stats +60, Max HP/MP +1050, damage taken -13%.", "All stats +70, Max HP/MP +1225, damage taken -15%.", "All stats +80, Max HP/MP +1400, damage taken -17%.", "All stats +90, Max HP/MP +1575, damage taken -19%.", "All stats +100, Max HP/MP +1750, damage taken -21%."]
+  },
+  cygnus: {
+    description: "Attack, Magic ATT, status resistance, and elemental resistance.",
+    effects: ["ATT/Magic ATT +7, Status Resistance +2, Elemental Resistance +1%.", "ATT/Magic ATT +9, Status Resistance +3, Elemental Resistance +3%.", "ATT/Magic ATT +11, Status Resistance +4, Elemental Resistance +4%.", "ATT/Magic ATT +13, Status Resistance +6, Elemental Resistance +6%.", "ATT/Magic ATT +15, Status Resistance +7, Elemental Resistance +7%.", "ATT/Magic ATT +17, Status Resistance +9, Elemental Resistance +9%.", "ATT/Magic ATT +19, Status Resistance +10, Elemental Resistance +10%.", "ATT/Magic ATT +21, Status Resistance +12, Elemental Resistance +12%.", "ATT/Magic ATT +23, Status Resistance +13, Elemental Resistance +13%.", "ATT/Magic ATT +25, Status Resistance +15, Elemental Resistance +15%.", "ATT/Magic ATT +27, Status Resistance +16, Elemental Resistance +16%.", "ATT/Magic ATT +29, Status Resistance +18, Elemental Resistance +18%.", "ATT/Magic ATT +31, Status Resistance +19, Elemental Resistance +19%.", "ATT/Magic ATT +33, Status Resistance +21, Elemental Resistance +21%.", "ATT/Magic ATT +35, Status Resistance +22, Elemental Resistance +22%."]
+  },
+  mihile: { description: "Active buff that grants Status Resistance.", effects: ["10 sec duration, Status Resistance +100. Cooldown: 120 sec.", "15 sec duration, Status Resistance +100. Cooldown: 120 sec.", "20 sec duration, Status Resistance +100. Cooldown: 120 sec."] },
+  aran: { description: "More EXP from Combo Kill Marbles.", effects: ["Combo Kill Marble EXP +400%.", "Combo Kill Marble EXP +650%.", "Combo Kill Marble EXP +900%."] },
+  evan: { description: "Longer Rune buff duration.", effects: ["Rune Duration +30%.", "Rune Duration +50%.", "Rune Duration +70%."] },
+  luminous: { description: "Ignore Enemy Defense.", effects: ["IED +10%.", "IED +15%.", "IED +20%."] },
+  mercedes: { description: "Permanent EXP gain plus an Elluel return skill.", effects: ["EXP +10%; returns to Elluel. Cooldown: 1800 sec.", "EXP +15%; returns to Elluel. Cooldown: 1800 sec.", "EXP +20%; returns to Elluel. Cooldown: 1800 sec."] },
+  phantom: { description: "Critical Rate.", effects: ["Critical Rate +10%.", "Critical Rate +15%.", "Critical Rate +20%."] },
+  shade: { description: "Chance to survive a fatal hit.", effects: ["Fatal attack survival chance 5%.", "Fatal attack survival chance 10%.", "Fatal attack survival chance 15%."] },
+  resistance: { description: "Invincibility after being revived.", effects: ["1 sec invincibility after revive.", "2 sec invincibility after revive.", "3 sec invincibility after revive.", "4 sec invincibility after revive.", "5 sec invincibility after revive.", "6 sec invincibility after revive.", "7 sec invincibility after revive.", "8 sec invincibility after revive.", "9 sec invincibility after revive.", "10 sec invincibility after revive.", "11 sec invincibility after revive.", "12 sec invincibility after revive."] },
+  xenon: { description: "All Stat percentage.", effects: ["All Stats +5%.", "All Stats +10%.", "All Stats +15%."] },
+  "demon-slayer": { description: "Boss Damage.", effects: ["Boss Damage +10%.", "Boss Damage +15%.", "Boss Damage +20%."] },
+  "demon-avenger": { description: "Damage.", effects: ["Damage +5%.", "Damage +10%.", "Damage +15%."] },
+  kaiser: { description: "Max HP.", effects: ["Max HP +10%.", "Max HP +15%.", "Max HP +20%."] },
+  kain: { description: "Stacking preparation buff that increases damage after kills or boss hits.", effects: ["At 5 stacks, Damage +9% for 20 sec. Cooldown: 40 sec.", "At 5 stacks, Damage +17% for 20 sec. Cooldown: 40 sec.", "At 5 stacks, Damage +25% for 20 sec. Cooldown: 40 sec."] },
+  cadena: { description: "Extra damage to lower-level targets and enemies with abnormal statuses.", effects: ["Damage +3% to weaker targets; +3% to statused monsters.", "Damage +6% to weaker targets; +6% to statused monsters.", "Damage +9% to weaker targets; +9% to statused monsters."] },
+  "angelic-buster": { description: "Active burst damage buff.", effects: ["Damage +30% for 10 sec. Cooldown: 90 sec.", "Damage +45% for 10 sec. Cooldown: 60 sec.", "Damage +60% for 10 sec. Cooldown: 60 sec."] },
+  zero: { description: "Incoming damage reduction and IED; leveled through Zero story quests.", effects: ["Damage taken -3%, IED +2%.", "Damage taken -6%, IED +4%.", "Damage taken -9%, IED +6%.", "Damage taken -12%, IED +8%.", "Damage taken -15%, IED +10%.", "Damage taken -18%, IED +12%."] },
+  kinesis: { description: "Critical Damage.", effects: ["Critical Damage +2%.", "Critical Damage +4%.", "Critical Damage +6%."] },
+  adele: { description: "Boss Damage plus more damage based on party members on the same map.", effects: ["Boss Damage +2%; party-based damage up to +4%.", "Boss Damage +4%; party-based damage up to +8%.", "Boss Damage +6%; party-based damage up to +12%."] },
+  illium: { description: "Damage stacks after moving a certain distance.", effects: ["Up to 4 stacks; Damage +2% per stack for 10 sec.", "Up to 4 stacks; Damage +3% per stack for 10 sec.", "Up to 4 stacks; Damage +4% per stack for 10 sec."] },
+  khali: { description: "Damage plus HP/MP recovery while attacking.", effects: ["Damage +3%; recover 1% Max HP/MP per sec for 5 sec. Cooldown: 30 sec.", "Damage +5%; recover 2% Max HP/MP per sec for 5 sec. Cooldown: 30 sec.", "Damage +7%; recover 3% Max HP/MP per sec for 5 sec. Cooldown: 30 sec."] },
+  ark: { description: "Stacking damage while combat is maintained.", effects: ["Damage +1%, plus +1% per stack, up to 5 stacks.", "Damage +1%, plus +2% per stack, up to 5 stacks.", "Damage +1%, plus +3% per stack, up to 5 stacks."] },
+  lara: { description: "Damage plus bonus damage against normal monsters after defeating enough normal monsters.", effects: ["Damage +3%; Normal Monster Damage +7% for 30 sec after activation.", "Damage +5%; Normal Monster Damage +11% for 30 sec after activation.", "Damage +7%; Normal Monster Damage +15% for 30 sec after activation."] },
+  hoyoung: { description: "IED and extra damage against full-HP enemies.", effects: ["IED +5%, Damage +9% against enemies at 100% HP.", "IED +10%, Damage +14% against enemies at 100% HP.", "IED +15%, Damage +19% against enemies at 100% HP."] },
+  ren: { description: "Reduces incoming damage, including percentage HP attacks.", effects: ["Incoming damage -2%.", "Incoming damage -4%.", "Incoming damage -6%."] },
+  hayato: { description: "Critical Damage when Critical Rate and Critical Damage thresholds are met.", effects: ["Critical Damage +3% if Critical Rate is 100%+ and Critical Damage is 50%+.", "Critical Damage +5% if Critical Rate is 100%+ and Critical Damage is 50%+.", "Critical Damage +7% if Critical Rate is 100%+ and Critical Damage is 50%+."] },
+  kanna: { description: "Damage buff after using enough attack skills.", effects: ["After 40 attack-skill uses, Damage +10% for 12 sec.", "After 40 attack-skill uses, Damage +15% for 12 sec.", "After 40 attack-skill uses, Damage +20% for 12 sec."] },
+  lynn: { description: "Boss Damage, Critical Rate, Max HP, and Max MP.", effects: ["Boss Damage +4%, Critical Rate +4%, Max HP/MP +3%.", "Boss Damage +7%, Critical Rate +7%, Max HP/MP +4%.", "Boss Damage +10%, Critical Rate +10%, Max HP/MP +5%."] },
+  "mo-xuan": { description: "Boss Damage plus stacking boss damage from repeated boss attacks.", effects: ["Boss Damage +2%; boss-hit stacks up to +6% total.", "Boss Damage +4%; boss-hit stacks up to +12% total.", "Boss Damage +6%; boss-hit stacks up to +18% total."] },
+  "sia-astelle": { description: "Buff Duration and Critical Damage.", effects: ["Buff Duration +4%, Critical Damage +1%.", "Buff Duration +7%, Critical Damage +2%.", "Buff Duration +10%, Critical Damage +3%."] }
+};
+
 const categories = [
   { id: "priority", label: "Starting Priority", tone: "gold", description: "Useful account-building links to make early progression smoother.", skillIds: ["mercedes", "aran", "evan", "kinesis", "luminous", "demon-avenger", "phantom", "hayato"] },
   { id: "training", label: "Training", tone: "green", description: "Recommended links for EXP rate, one-shot consistency, and mobbing damage.", skillIds: ["mercedes", "aran", "evan", "kinesis", "ark", "demon-avenger", "hayato", "lara", "xenon", "explorer-pirate", "cygnus", "kanna"] },
@@ -208,7 +264,7 @@ function renderRoster() {
           <td><input data-field="name" value="${escapeHtml(character.name)}" aria-label="Character name"></td>
           <td><select data-field="className" aria-label="Class">${classOptions}</select></td>
           <td><input data-field="level" type="number" min="1" max="300" value="${character.level}" aria-label="Level"></td>
-          <td><span class="link-pill">${escapeHtml(skill.name)}</span></td>
+          <td><span class="link-pill">${escapeHtml(skill.name)}</span>${renderSkillInfo(skill, characterLinkLevel)}</td>
           <td><span class="status-pill ${characterLinkLevel >= skill.maxLevel ? "maxed" : "partial"}">Lv. ${characterLinkLevel} / ${skill.maxLevel}</span></td>
           <td><button class="delete-action" type="button" aria-label="Delete ${escapeHtml(character.name)}">x</button></td>
         </tr>
@@ -335,7 +391,7 @@ function renderPresetItem(skill) {
   return `
     <div class="preset-item">
       <div>
-        <strong>${escapeHtml(skill.name)}</strong>
+        <strong>${escapeHtml(skill.name)} ${renderSkillInfo(skill, skill.level)}</strong>
         <p class="preset-detail">${escapeHtml(skill.family)}</p>
       </div>
       <div>
@@ -356,7 +412,7 @@ function renderSkillCard(skill) {
     <article class="skill-card ${skill.level === 0 ? "missing" : ""}">
       <div class="skill-head">
         <div>
-          <h3>${escapeHtml(skill.name)}</h3>
+          <h3>${escapeHtml(skill.name)} ${renderSkillInfo(skill, skill.level)}</h3>
           <p>${escapeHtml(skill.family)}</p>
           <div class="badge-row">${badges}</div>
         </div>
@@ -368,6 +424,27 @@ function renderSkillCard(skill) {
       <p class="contributors">${escapeHtml(contributors)}</p>
       ${note}
     </article>
+  `;
+}
+
+function renderSkillInfo(skill, level) {
+  const details = skillDetails[skill.id];
+  if (!details) return "";
+
+  const currentLevel = Math.max(0, Math.min(skill.maxLevel, Number(level) || 0));
+  const currentText = currentLevel > 0 ? details.effects[currentLevel - 1] : "Not owned yet.";
+  const maxText = details.effects[skill.maxLevel - 1] || details.effects.at(-1);
+
+  return `
+    <span class="tooltip-wrap">
+      <button class="info-trigger" type="button" aria-label="${escapeHtml(skill.name)} details">i</button>
+      <span class="skill-tooltip" role="tooltip">
+        <strong>${escapeHtml(skill.name)}</strong>
+        <span>${escapeHtml(details.description)}</span>
+        <span>Current: Lv. ${currentLevel} - ${escapeHtml(currentText)}</span>
+        <span>Max: Lv. ${skill.maxLevel} - ${escapeHtml(maxText)}</span>
+      </span>
+    </span>
   `;
 }
 
