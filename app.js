@@ -93,8 +93,30 @@ const classes = [
   { name: "Sia Astelle", skillId: "sia-astelle" }
 ];
 
+const categories = [
+  { id: "priority", label: "Starting Priority", tone: "gold", description: "Useful account-building links to make early progression smoother.", skillIds: ["mercedes", "aran", "evan", "kinesis", "luminous", "demon-avenger", "phantom", "hayato"] },
+  { id: "training", label: "Training", tone: "green", description: "Recommended links for EXP rate, one-shot consistency, and mobbing damage.", skillIds: ["mercedes", "aran", "evan", "kinesis", "ark", "demon-avenger", "hayato", "lara", "xenon", "explorer-pirate", "cygnus", "kanna"] },
+  { id: "bossing", label: "Bossing", tone: "red", description: "Recommended bossing links in guide order, from highest to lowest priority.", skillIds: ["mo-xuan", "hayato", "kinesis", "angelic-buster", "demon-slayer", "kanna", "cadena", "explorer-magician", "ark", "xenon", "explorer-thief", "demon-avenger"] },
+  { id: "archer", label: "Archer Bossing", tone: "blue", description: "Bossing options called out for archer classes and critical-rate scaling.", skillIds: ["mo-xuan", "hayato", "kinesis", "angelic-buster", "demon-slayer", "kanna", "cadena", "explorer-magician", "ark", "xenon", "lynn", "phantom"] },
+  { id: "situational", label: "Situational", tone: "purple", description: "Swap-ins for IED, party play, or when a preset overlaps your current class.", skillIds: ["luminous", "adele", "kain", "hoyoung", "sia-astelle"] },
+  { id: "survivability", label: "Survivability", tone: "teal", description: "Defensive and healing links for learning bosses or reducing deaths.", skillIds: ["resistance", "explorer-warrior", "ren", "shade", "khali", "zero"] }
+];
+
+const presets = [
+  { id: "training", label: "Training Preset", categoryId: "training", skillIds: categories.find((category) => category.id === "training").skillIds },
+  { id: "bossing", label: "Bossing Preset", categoryId: "bossing", skillIds: categories.find((category) => category.id === "bossing").skillIds }
+];
+
 const skillById = Object.fromEntries(linkSkills.map((skill) => [skill.id, skill]));
 const classByName = Object.fromEntries(classes.map((job) => [job.name, job]));
+const categoryById = Object.fromEntries(categories.map((category) => [category.id, category]));
+const categoriesBySkillId = categories.reduce((map, category) => {
+  category.skillIds.forEach((skillId) => {
+    if (!map[skillId]) map[skillId] = [];
+    map[skillId].push(category);
+  });
+  return map;
+}, {});
 
 let roster = loadRoster();
 let sortState = { key: "name", direction: "asc" };
@@ -109,6 +131,7 @@ const progressFilter = document.querySelector("#progress-filter");
 const importInput = document.querySelector("#import-roster");
 
 populateClassSelect(classSelect);
+populateCategoryFilter();
 render();
 
 form.addEventListener("submit", (event) => {
@@ -163,6 +186,7 @@ function populateClassSelect(select, selected = "") {
 
 function render() {
   renderRoster();
+  renderPresets();
   renderProgress();
   renderSummary();
 }
@@ -241,39 +265,114 @@ function getSortValue(character, key) {
 }
 
 function renderProgress() {
-  const aggregates = getSkillAggregates();
+  const aggregatesById = Object.fromEntries(getSkillAggregates().map((skill) => [skill.id, skill]));
   const filter = progressFilter.value;
-  const filtered = aggregates.filter((skill) => {
-    if (filter === "owned") return skill.level > 0;
-    if (filter === "missing") return skill.level === 0;
-    if (filter === "incomplete") return skill.level < skill.maxLevel;
-    return true;
-  });
+  const visibleCategories = filter === "all" ? categories : categories.filter((category) => category.id === filter);
 
-  document.querySelector("#link-progress").innerHTML = filtered
-    .map((skill) => {
-      const percentage = Math.min(100, Math.round((skill.level / skill.maxLevel) * 100));
-      const contributors = skill.contributors.length ? skill.contributors.join(", ") : "No character tracked";
-      const note = skill.special ? `<p class="special-note">${escapeHtml(skill.special)}</p>` : "";
+  document.querySelector("#link-progress").innerHTML = visibleCategories
+    .map((category, index) => {
+      const skills = category.skillIds.map((skillId) => aggregatesById[skillId]).filter(Boolean);
+      const ownedCount = skills.filter((skill) => skill.level > 0).length;
+      const open = filter !== "all" || index < 2 ? " open" : "";
+      const cards = skills.map((skill) => renderSkillCard(skill)).join("");
 
       return `
-        <article class="skill-card ${skill.level === 0 ? "missing" : ""}">
-          <div class="skill-head">
+        <details class="category-section"${open}>
+          <summary>
+            <span class="category-summary-text">
+              ${renderCategoryBadge(category)}
+              <span>${ownedCount} / ${skills.length} owned</span>
+            </span>
+            <span>${escapeHtml(category.description)}</span>
+          </summary>
+          <div class="category-body">${cards}</div>
+        </details>
+      `;
+    })
+    .join("");
+}
+
+function renderPresets() {
+  const aggregatesById = Object.fromEntries(getSkillAggregates().map((skill) => [skill.id, skill]));
+
+  document.querySelector("#preset-grid").innerHTML = presets
+    .map((preset) => {
+      const category = categoryById[preset.categoryId];
+      const skills = preset.skillIds.map((skillId) => aggregatesById[skillId]).filter(Boolean);
+      const readyCount = skills.filter((skill) => skill.level > 0).length;
+      const percentage = Math.round((readyCount / skills.length) * 100);
+      const items = skills.map((skill) => renderPresetItem(skill)).join("");
+
+      return `
+        <article class="preset-card">
+          <header>
             <div>
-              <h3>${escapeHtml(skill.name)}</h3>
-              <p>${escapeHtml(skill.family)}</p>
+              <h3>${escapeHtml(preset.label)}</h3>
+              <div class="badge-row">${renderCategoryBadge(category)}</div>
             </div>
-            <span class="status-pill ${skill.level >= skill.maxLevel ? "maxed" : "partial"}">Lv. ${skill.level} / ${skill.maxLevel}</span>
+            <span class="status-pill ${readyCount === skills.length ? "maxed" : "partial"}">${readyCount} / ${skills.length}</span>
+          </header>
+          <div class="preset-meter">
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" style="width: ${percentage}%"></div>
+            </div>
           </div>
-          <div class="progress-track" aria-hidden="true">
-            <div class="progress-fill" style="width: ${percentage}%"></div>
-          </div>
-          <p class="contributors">${escapeHtml(contributors)}</p>
-          ${note}
+          <div class="preset-list">${items}</div>
         </article>
       `;
     })
     .join("");
+}
+
+function renderPresetItem(skill) {
+  const status = getPresetStatus(skill);
+  const contributors = skill.contributors.length ? skill.contributors.join(", ") : "Missing";
+  const missing = getMissingClassesForSkill(skill);
+  const detail = status.kind === "missing"
+    ? `Add one of: ${missing.join(", ")}`
+    : `${contributors}${missing.length ? `; to max add or level: ${missing.join(", ")}` : ""}`;
+
+  return `
+    <div class="preset-item">
+      <div>
+        <strong>${escapeHtml(skill.name)}</strong>
+        <p class="preset-detail">${escapeHtml(skill.family)}</p>
+      </div>
+      <div>
+        <span class="status-pill ${status.kind === "ready" ? "maxed" : "partial"} preset-status">${escapeHtml(status.label)}</span>
+        <p class="preset-detail">${escapeHtml(detail)}</p>
+      </div>
+    </div>
+  `;
+}
+
+function renderSkillCard(skill) {
+  const percentage = Math.min(100, Math.round((skill.level / skill.maxLevel) * 100));
+  const contributors = skill.contributors.length ? skill.contributors.join(", ") : "No character tracked";
+  const note = skill.special ? `<p class="special-note">${escapeHtml(skill.special)}</p>` : "";
+  const badges = (categoriesBySkillId[skill.id] || []).map((category) => renderCategoryBadge(category)).join("");
+
+  return `
+    <article class="skill-card ${skill.level === 0 ? "missing" : ""}">
+      <div class="skill-head">
+        <div>
+          <h3>${escapeHtml(skill.name)}</h3>
+          <p>${escapeHtml(skill.family)}</p>
+          <div class="badge-row">${badges}</div>
+        </div>
+        <span class="status-pill ${skill.level >= skill.maxLevel ? "maxed" : "partial"}">Lv. ${skill.level} / ${skill.maxLevel}</span>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" style="width: ${percentage}%"></div>
+      </div>
+      <p class="contributors">${escapeHtml(contributors)}</p>
+      ${note}
+    </article>
+  `;
+}
+
+function renderCategoryBadge(category) {
+  return `<span class="category-badge badge-${category.tone}">${escapeHtml(category.label)}</span>`;
 }
 
 function renderSummary() {
@@ -420,6 +519,28 @@ function getSkillAggregates() {
       contributors: best ? [`${best.name} (${best.className} Lv. ${getCharacterLinkLevel(best)})`] : []
     };
   });
+}
+
+function getPresetStatus(skill) {
+  if (skill.level <= 0) return { kind: "missing", label: "Missing" };
+  if (skill.level >= skill.maxLevel) return { kind: "ready", label: `Ready Lv. ${skill.level}` };
+  return { kind: "level", label: `Owned Lv. ${skill.level} / ${skill.maxLevel}` };
+}
+
+function getMissingClassesForSkill(skill) {
+  const eligibleClasses = classes.filter((job) => job.skillId === skill.id).map((job) => job.name);
+  const ownedClasses = new Set(roster.filter((character) => classByName[character.className]?.skillId === skill.id).map((character) => character.className));
+
+  if (!eligibleClasses.length) return [];
+  if (!skill.shared) return skill.level > 0 ? [] : eligibleClasses;
+
+  return eligibleClasses.filter((className) => !ownedClasses.has(className));
+}
+
+function populateCategoryFilter() {
+  progressFilter.insertAdjacentHTML("beforeend", categories
+    .map((category) => `<option value="${escapeHtml(category.id)}">${escapeHtml(category.label)}</option>`)
+    .join(""));
 }
 
 function getNextGoal(aggregates) {
